@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; font-src blob: data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Caption Fit — Screenshot headline proof</title>
+<style>
+:root{--ink:#182b25;--paper:#fcfbf7;--muted:#586660;--rule:#cecec3;--red:#a43723;--green:#106044}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+main{max-width:1180px;margin:auto;padding:26px clamp(17px,4vw,55px) 40px}
+header,.head,.toolbar,.result,.strip{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header{border-bottom:2px solid;padding-bottom:14px}header b{font-size:22px;letter-spacing:-.8px}
+mark{display:inline-block;vertical-align:middle;width:20px;height:20px;background:repeating-linear-gradient(90deg,var(--ink) 0 3px,transparent 3px 6px);margin-right:10px;transform:skew(-13deg)}
+small,p{color:var(--muted)}small{font-size:13px}h1{font:normal clamp(36px,4.8vw,61px)/1.02 Georgia,serif;margin:0;letter-spacing:-.045em}
+.head{margin:32px 0 24px;align-items:end}.head p{margin:9px 0 0;font-size:15px}
+button,select,input,textarea{font:inherit;color:inherit;background:#fffefa;border:1px solid #adafa6;border-radius:5px;padding:9px 11px;min-width:0}
+button,select{cursor:pointer}button:hover,select:hover{background:#eeeede}
+:focus-visible{outline:3px solid #2273b8;outline-offset:3px}
+button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+nav{display:flex;gap:6px;flex-wrap:wrap}nav button{font-size:14px;padding:8px 14px}
+.controls{display:grid;grid-template-columns:1fr 1fr .84fr 1.5fr auto;gap:14px;align-items:end;background:#eeefe7;padding:17px 20px;border-top:1px solid var(--rule)}
+label,.eyebrow{display:block;font-size:13px;font-weight:600}
+.controls input,.controls select{width:100%;display:block;margin-top:5px;font-size:16px;line-height:1.25;height:42px}
+#load{height:42px;font-size:14px}
+#fileNote{overflow-wrap:anywhere}.strip{padding:9px 1px 16px;align-items:baseline}.strip small{max-width:100%}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,3vw,36px)}
+article{min-width:0;border-top:1px solid var(--ink);padding-top:14px}
+h2{margin:0;font:normal 26px/1.2 Georgia,serif;letter-spacing:-.6px}
+.status{font-weight:650;font-size:14px}.bad{color:var(--red)}.good{color:var(--green)}
+textarea{display:block;resize:vertical;width:100%;margin:12px 0 9px;height:84px;min-height:72px;line-height:1.4}
+.preview{background:#f2f0e8;border:1px solid #e6e2d7;position:relative;overflow:hidden}
+canvas{display:block;width:100%}canvas[hidden]{display:none}
+.result{font-size:14px;margin:10px 0 3px;font-variant-numeric:tabular-nums;gap:3px 12px}
+.hint{margin:0;font-size:14px;min-height:22px}
+.actions{margin-top:18px;display:flex;gap:17px;align-items:center;flex-wrap:wrap;border-top:1px solid var(--rule);padding-top:15px}
+.actions button{font-size:14px;text-decoration:underline;text-underline-offset:4px;border:0;background:none;padding:6px 0}
+.actions button:hover{color:var(--red)}.actions small{margin-left:auto}
+details{border-top:1px solid var(--rule);margin-top:15px;padding-top:12px;font-size:14px}summary{cursor:pointer;font-weight:600}details p{max-width:75ch}
+#issue{font-weight:600;margin:0 0 10px}
+@media(max-width:820px){.controls{grid-template-columns:1fr 1fr 1fr;gap:12px;padding:14px}.controls label:nth-child(4){grid-column:span 2}.actions small{margin-left:0}}
+@media(max-width:660px){main{padding-top:15px}.head{margin:23px 0 16px}.pair{grid-template-columns:1fr;gap:23px}header small{font-size:12px}nav button{padding:8px 11px}.controls{padding:11px;gap:10px 7px}.controls label{font-size:12px}.controls input,.controls select,#load{padding:7px}#load{font-size:13px}.strip{gap:4px}textarea{margin:8px 0}.actions{gap:8px 16px}h2{font-size:24px}}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<header><b><mark aria-hidden="true"></mark>Caption Fit</b><small>Offline tool for app designers</small></header>
+<div class="head">
+<div><h1>Will the headline fit?</h1><p>Check two versions against the same screenshot text box.</p></div>
+<nav aria-label="Example language"><button type="button" data-lang="en" aria-pressed="true">English</button><button type="button" lang="de" data-lang="de" aria-pressed="false">Deutsch</button><button type="button" lang="ko" data-lang="ko" aria-pressed="false">한국어</button></nav>
+</div>
+<div class="controls">
+<label>Box width (px)<input type="number" id="width" min="40" max="8000" value="980" required></label>
+<label>Type size (px)<input type="number" id="size" min="8" max="512" value="84" required></label>
+<label>Max lines<select id="lines"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
+<label>Typeface<select id="font"><option value="sans">Arial Bold</option><option value="system">System Bold</option><option value="serif">Georgia Bold</option><option value="mono">Monospace</option></select></label>
+<button type="button" id="load">Load font</button>
+<input hidden type="file" id="file" accept=".ttf,.otf,.woff,.woff2" aria-label="Choose a local font">
+</div>
+<div class="strip"><small id="fileNote" role="status">Use a local font file to match your design.</small><small>Press Enter to keep a line break.</small></div>
+<p id="issue" role="alert" class="bad" hidden></p>
+<div class="pair">
+<article>
+<div class="toolbar"><h2><label for="before" style="font:inherit">Original</label></h2><span id="beforeStatus" class="status" role="status"></span></div>
+<textarea autocomplete="off" spellcheck="false" id="before" maxlength="1600" placeholder="Paste your original headline"></textarea>
+<div class="preview"><canvas id="beforeCanvas" aria-label="Original headline preview" role="img"></canvas></div>
+<div class="result" id="beforeResult"></div><p id="beforeHint" class="hint"></p>
+</article>
+<article>
+<div class="toolbar"><h2><label for="after" style="font:inherit">Revision</label></h2><span id="afterStatus" class="status" role="status"></span></div>
+<textarea autocomplete="off" spellcheck="false" id="after" maxlength="1600" placeholder="Try shorter wording"></textarea>
+<div class="preview"><canvas id="afterCanvas" aria-label="Revised headline preview" role="img"></canvas></div>
+<div class="result" id="afterResult"></div><p id="afterHint" class="hint"></p>
+</article>
+</div>
+<div class="actions"><button id="copy" type="button">Start revision from original</button><button id="reset" type="button">Restore example</button><small>Text and fonts stay on this device. Reloading clears edits.</small></div>
+<details><summary>How to read the proof</summary>
+<p>The dashed box shows the available width and line count. A red line is too wide or below the limit. The preview scales to your screen. Measurements use the original pixel size.</p>
+<p>We wrap at spaces and preserve manual breaks, including empty lines. Long words stay together. Repeated spaces collapse. Add spaces or manual breaks for scripts without word spaces. Each headline can contain up to 1,600 characters.</p>
+<p>The browser measures each line in the selected font. An unavailable face or missing glyph may use a system fallback. Load the exact static font file, including its weight, for closer results. Letter spacing is zero. The proof uses a line height of 1.2. It checks line widths and counts, not the final artwork or store approval.</p>
+</details>
+<noscript>Enable JavaScript locally to measure your headlines.</noscript>
+</main>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const samples = {
+  en: ['See how many free users each paying subscriber can support','How many free users\ncan you afford?'],
+  de: ['Wie viele kostenlose Nutzer kann ein zahlender Kunde finanzieren?', 'Wie viele Gratisnutzer\npro Abo?'],
+  ko: ['유료 구독자 한 명이 감당할 수 있는 무료 사용자 수를 확인하세요','유료 회원 한 명당\n무료 회원은 몇 명까지?']
+};
+const drafts = {};
+let lang = 'en', loaded, fontName = '', sequence = 0;
+const fonts = {sans:'700 %px Arial, sans-serif',system:'700 %px system-ui, sans-serif',serif:'700 %px Georgia, serif',mono:'400 %px monospace',custom:'400 %px "ProofLocal", sans-serif'};
+const meter = document.createElement('canvas').getContext('2d');
+function face(size) { return fonts[$('font').value].replace('%',String(size)); }
+function proof(text,width,size,limit,ctx=meter) {
+  ctx.font=face(size);
+  const rows=[];
+  function push(t){rows.push({text:t,width:ctx.measureText(t).width})}
+  if(text.trim())for(const paragraph of text.split(/\r\n?|\n/)){
+    let row='';
+    for(const word of paragraph.trim().split(/\s+/u)){
+      const next=row ? row+' '+word : word;
+      if(row && ctx.measureText(next).width>width){push(row);row=word}
+      else row=next;
+    }
+    push(row);
+  }
+  const widest=Math.max(0,...rows.map(r=>r.width));
+  return {rows,widest,ok:rows.length>0 && rows.length<=limit && widest<=width};
+}
+function suggested(text,width,size,limit){
+  if(text.split(/\r\n?|\n/).length>limit)return 'Remove a manual break to use fewer lines.';
+  let lo=8,hi=size-1,best=0;
+  while(lo<=hi){
+    const mid=Math.floor((lo+hi)/2);
+    if(proof(text,width,mid,limit).ok){best=mid;lo=mid+1}else hi=mid-1;
+  }
+  return best ? 'Try '+best+' px or shorten the headline.' : 'Shorten the text or widen the box.';
+}
+function draw(canvas,rows,width,size,limit,displayRows){
+  const w=canvas.clientWidth||450, scale=Math.min(1.5,(w-44)/width);
+  const step=1.2*size;
+  const zoom=Math.max(.001,Math.min(scale,306/(step*displayRows)));
+  const h=Math.max(154,Math.ceil(step*displayRows*zoom)+54);
+  const dpr=Math.min(devicePixelRatio||1,3);
+  canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);canvas.style.height=h+'px';
+  const ctx=canvas.getContext('2d');
+  ctx.scale(dpr,dpr);
+  const left=(w-width*zoom)/2,top=(h-displayRows*step*zoom)/2;
+  ctx.fillStyle='#fffefb';ctx.fillRect(left,top,width*zoom,limit*step*zoom);
+  ctx.strokeStyle='#86897c';ctx.setLineDash([4,4]);ctx.strokeRect(left,top,width*zoom,limit*step*zoom);
+  ctx.setLineDash([]);
+  ctx.save();ctx.translate(left,top);ctx.scale(zoom,zoom);ctx.font=face(size);
+  ctx.textAlign='center';ctx.textBaseline='middle';
+  rows.slice(0,displayRows).forEach((r,i)=>{
+    ctx.fillStyle=i>=limit || r.width>width ? '#af3421':'#182b25';
+    ctx.fillText(r.text,width/2,(i+.5)*step);
+  });
+  ctx.restore();
+  if(rows.length>displayRows){ctx.fillStyle='#a43723';ctx.font='12px sans-serif';ctx.textAlign='center';ctx.fillText('+'+(rows.length-displayRows)+' more',w/2,h-6)}
+  canvas.setAttribute('aria-label',rows.length ? rows.slice(0,displayRows).map(r=>r.text).join(' / ') : 'Empty preview');
+}
+function update(){
+  const width=$('width').valueAsNumber, size=$('size').valueAsNumber,limit=Number($('lines').value);
+  const invalid=!$('width').validity.valid || !$('size').validity.valid;
+  $('issue').hidden=!invalid;
+  $('issue').textContent=invalid?'Enter a whole width from 40 to 8,000 px and type size from 8 to 512 px.':'';
+  const proofs=['before','after'].map(id=>{
+    const text=$(id).value;
+    const result=invalid?{rows:[],widest:0,ok:false}:proof(text,width,size,limit);
+    return {id,text,...result};
+  });
+  const displayRows=Math.max(limit,Math.min(limit+2,Math.max(...proofs.map(p=>p.rows.length))));
+  for(const {id,text,rows,widest,ok} of proofs){
+    const status=$(id+'Status'),result=$(id+'Result'),hint=$(id+'Hint'),canvas=$(id+'Canvas');
+    status.textContent=invalid?'':!rows.length?'No text':ok?'Fits':widest>width?Math.ceil(widest-width)+' px too wide':(rows.length-limit)+(rows.length-limit===1?' extra line':' extra lines');
+    status.className='status '+(!rows.length?'':ok?'good':'bad');
+    result.replaceChildren();
+    if(rows.length){
+      for(const t of [rows.length+' of '+limit+' lines','Widest line '+Math.ceil(widest)+' px']){
+        const span=document.createElement('span');span.textContent=t;result.append(span);
+      }
+    }
+    hint.textContent=!rows.length?'':ok?Math.floor(width-widest)+' px to spare on the widest line.':suggested(text,width,size,limit);
+    canvas.hidden=invalid;
+    if(!invalid)draw(canvas,rows,width,size,limit,displayRows);
+  }
+}
+function choose(code){
+  if($('before').lang)drafts[lang]=[$('before').value,$('after').value];
+  lang=code;
+  const pair=drafts[lang]||samples[lang];
+  ['before','after'].forEach((id,i)=>{$(id).lang=lang;$(id).value=pair[i]});
+  document.querySelectorAll('[data-lang]').forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.lang===lang)));
+  update();
+}
+let frame=0;
+function queue(){cancelAnimationFrame(frame);frame=requestAnimationFrame(update)}
+for(const id of ['width','size','lines','before','after','font'])$(id).addEventListener('input',queue);
+document.querySelectorAll('[data-lang]').forEach(btn=>btn.addEventListener('click',()=>choose(btn.dataset.lang)));
+$('copy').onclick=()=>{$('after').value=$('before').value;update();$('after').focus()};
+$('reset').onclick=()=>{[$('before').value,$('after').value]=samples[lang];update()};
+$('load').onclick=()=>$('file').click();
+$('file').onchange=async()=>{
+  const file=$('file').files[0];$('file').value='';
+  if(!file)return;
+  const serial=++sequence;
+  try{
+    if(file.size>16*1024*1024 || !/\.(ttf|otf|woff2?)$/i.test(file.name))throw Error();
+    const fresh=await new FontFace('ProofLocal',await file.arrayBuffer()).load();
+    if(serial!==sequence)return;
+    if(loaded)document.fonts.delete(loaded);
+    document.fonts.add(fresh);loaded=fresh;fontName=file.name;
+    if(!$('custom')){const opt=new Option('Local font','custom');opt.id='custom';$('font').add(opt)}
+    $('font').value='custom';$('fileNote').textContent='Local font loaded — '+fontName;
+    update();
+  }catch{if(serial===sequence)$('fileNote').textContent='Choose a valid TTF, OTF, WOFF or WOFF2 file up to 16 MB.'}
+};
+window.addEventListener('resize',queue);
+choose('en');
+document.fonts.ready.then(queue);
+</script>
+</body>
+</html>
