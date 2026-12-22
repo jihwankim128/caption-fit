@@ -2,6 +2,8 @@
 
 **Will a translated headline still fit on your App Store screenshot?** Try two versions at the exact width and type size of your design before exporting another set of screenshots.
 
+[Try Caption Fit in your browser](https://cueseoul.minihippo9.chatgpt.site/caption-fit/check) without an account. Your text and font files stay on your device.
+
 [Download Caption Fit for offline use](https://github.com/jihwankim128/caption-fit/releases/latest/download/caption-fit.html)
 
 Open the downloaded HTML file in a browser. It runs locally without an account or network connection. To inspect it first, read [index.html](index.html).
