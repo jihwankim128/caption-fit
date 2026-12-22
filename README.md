@@ -20,8 +20,12 @@ The checker uses browser text measurements, wraps at ordinary spaces and tabs an
 
 [Why one 40-character headline takes an extra line](notes/two-lines/README.md) compares a German recipe app headline in Chrome and Swift. The example includes a script you can run on a Mac.
 
-## Would a second pair of eyes help?
+## A second look at five headlines
 
-We’re testing interest in a **$15 review of five screenshot headlines in one language**. The proposed review covers line breaks and tighter wording using your existing translation. The offline checker stays free.
+Sometimes the words fit but the line break splits a phrase. In our habit tracker example, moving one break keeps “habit history” together without changing a word.
 
-[Share interest in the review](https://github.com/jihwankim128/caption-fit/issues/new?template=review-interest.md) or [report a layout problem](https://github.com/jihwankim128/caption-fit/issues/new?template=layout.md). Both forms are public. Use made-up text and omit contact details, client material, screenshots and font files. Submitting interest places no order and incurs no charge.
+[See five sample edits and ask about a $15 review](https://cueseoul.minihippo9.chatgpt.site/caption-fit?src=github)
+
+The optional review covers five English headlines for one published app. We check the wording against your public App Store screenshots and explain each suggested edit. We use AI to help draft the copy. The inquiry form on CueSeoul needs only a reply email. No GitHub account, order or payment is required. The offline checker remains free and never sends your text.
+
+For public discussion, you can still [share interest in a review](https://github.com/jihwankim128/caption-fit/issues/new?template=review-interest.md) or [report a layout problem](https://github.com/jihwankim128/caption-fit/issues/new?template=layout.md). Use made-up text and keep contact details, client material, screenshots and font files out of GitHub issues.
