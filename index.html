@@ -77,7 +77,7 @@ details{border-top:1px solid var(--rule);margin-top:15px;padding-top:12px;font-s
 <div class="actions"><button id="copy" type="button">Start revision from original</button><button id="reset" type="button">Restore example</button><small>Text and fonts stay on this device. Reloading clears edits.</small></div>
 <details><summary>How to read the proof</summary>
 <p>The dashed box shows the available width and line count. A red line is too wide or below the limit. The preview scales to your screen. Measurements use the original pixel size.</p>
-<p>We wrap at spaces and preserve manual breaks, including empty lines. Long words stay together. Repeated spaces collapse. Add spaces or manual breaks for scripts without word spaces. Each headline can contain up to 1,600 characters.</p>
+<p>We wrap at regular spaces and tabs. Nonbreaking spaces keep words together. Repeated regular spaces collapse. Manual breaks and empty lines stay in place. Long words and hyphenated words stay together. Add spaces or manual breaks for scripts without word spaces. Each headline can contain up to 1,600 characters.</p>
 <p>The browser measures each line in the selected font. An unavailable face or missing glyph may use a system fallback. Load the exact static font file, including its weight, for closer results. Letter spacing is zero. The proof uses a line height of 1.2. It checks line widths and counts, not the final artwork or store approval.</p>
 </details>
 <noscript>Enable JavaScript locally to measure your headlines.</noscript>
@@ -101,7 +101,7 @@ function proof(text,width,size,limit,ctx=meter) {
   function push(t){rows.push({text:t,width:ctx.measureText(t).width})}
   if(text.trim())for(const paragraph of text.split(/\r\n?|\n/)){
     let row='';
-    for(const word of paragraph.trim().split(/\s+/u)){
+    for(const word of paragraph.replace(/^[ \t]+|[ \t]+$/g,'').split(/[ \t]+/u)){
       const next=row ? row+' '+word : word;
       if(row && ctx.measureText(next).width>width){push(row);row=word}
       else row=next;

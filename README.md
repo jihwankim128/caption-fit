@@ -2,7 +2,7 @@
 
 **Will a translated headline still fit on your App Store screenshot?** Try two versions at the exact width and type size of your design before exporting another set of screenshots.
 
-[Download Caption Fit for offline use](https://github.com/jihwankim128/caption-fit/releases/download/v0.1.0/caption-fit.html)
+[Download Caption Fit for offline use](https://github.com/jihwankim128/caption-fit/releases/latest/download/caption-fit.html)
 
 Open the downloaded HTML file in a browser. It runs locally without an account or network connection. To inspect it first, read [index.html](index.html).
 
@@ -16,7 +16,7 @@ Choose **Deutsch** and leave the text box at 980 px with 84 px type. The origina
 
 Switch to English or Korean, or paste your own copy. Set the width of the text area inside your screenshot, excluding its side margins. Load your actual font file if the typeface matters. The red line shows where the copy goes over. Change the wording or try the suggested size.
 
-The checker uses browser text measurements, wraps at spaces and respects line breaks. It estimates width and line count. Fallback fonts, letter spacing, line height and your design tool’s layout rules can change the final result. Check the exported image on a device too. The tool does not translate text or read screenshots.
+The checker uses browser text measurements, wraps at ordinary spaces and tabs and respects manual line breaks. Version 0.1.1 keeps words joined by nonbreaking spaces together. It keeps hyphenated words on one line. It estimates width and line count. Fallback fonts, letter spacing, line height and your design tool’s layout rules can change the final result. Check the exported image on a device too. The tool does not translate text or read screenshots.
 
 ## Would a second pair of eyes help?
 
