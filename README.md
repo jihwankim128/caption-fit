@@ -18,6 +18,8 @@ Switch to English or Korean, or paste your own copy. Set the width of the text a
 
 The checker uses browser text measurements, wraps at ordinary spaces and tabs and respects manual line breaks. Version 0.1.1 keeps words joined by nonbreaking spaces together. It keeps hyphenated words on one line. It estimates width and line count. Fallback fonts, letter spacing, line height and your design tool’s layout rules can change the final result. Check the exported image on a device too. The tool does not translate text or read screenshots.
 
+[Why one 40-character headline takes an extra line](notes/two-lines/README.md) compares a German recipe app headline in Chrome and Swift. The example includes a script you can run on a Mac.
+
 ## Would a second pair of eyes help?
 
 We’re testing interest in a **$15 review of five screenshot headlines in one language**. The proposed review covers line breaks and tighter wording using your existing translation. The offline checker stays free.
