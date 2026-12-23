@@ -34,3 +34,6 @@ Counts include spaces and punctuation. Check the final values in App Store Conne
 Apple guidelines  https://developer.apple.com/app-store/in-app-events/
 
 CueSeoul used AI to help draft this example.
+
+Compare the cards or ask about an edit
+https://cueseoul.minihippo9.chatgpt.site/caption-fit/korean-events?src=sample
