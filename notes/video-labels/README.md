@@ -30,6 +30,10 @@ ffmpeg -v error -i track.mp4 -map 0:s:0 -f srt -
 
 You should get one cue back. Changing the filename to `fixed.mp4` should give a missing stream error because the letters are part of the picture.
 
+## What if two speakers start together?
+
+Both sentences came back from our MP4 export, but the first lasted zero milliseconds. [Compare four timing cases and run the test](overlapping-dialogue.md) with a synthetic three-second clip.
+
 ## Why these labels?
 
 [Adobe Premiere](https://helpx.adobe.com/kr/premiere/desktop/render-and-export/export-files/export-caption-tracks.html) and [Final Cut Pro](https://support.apple.com/ko-kr/guide/final-cut-pro/ver1d41f8374/mac) describe burn-in in different terms in their Korean guides. For a first-time editor we chose 고정, which tells the user the text stays put. Check your own supported formats before offering an embedded track. These examples use FFmpeg and make no claim about either editor’s MP4 options.
