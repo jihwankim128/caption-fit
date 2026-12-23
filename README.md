@@ -41,3 +41,7 @@ For public discussion, you can still [share interest in a review](https://github
 [Why a 52-character Korean description takes 126 bytes in Swift](notes/korean-event) shows how a byte check can reject a translation that fits the character budget. Run the example or check your own three lines locally.
 
 [Compare the English and Korean cards](https://cueseoul.minihippo9.chatgpt.site/caption-fit/korean-events?src=github). The sample is free. An optional AI-assisted edit costs $15 USD for one English event brief in Korean, including one revision. You can ask privately with just a reply email.
+
+## Translating a video editor into Korean?
+
+Can viewers turn off the captions after export? [Test three Korean buttons against real MP4 files](notes/video-labels) or [try the interactive preview](https://cueseoul.minihippo9.chatgpt.site/caption-fit/video-labels?src=github). The five-label sample is free to download. An optional AI-assisted review of five controls costs $29 USD.
