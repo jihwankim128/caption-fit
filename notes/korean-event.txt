@@ -1,0 +1,36 @@
+CAPTION FIT
+Korean App Store In-App Event
+Sample for a fictional interview practice app
+
+KOREAN COPY
+-----------
+Event name (10/30)
+7일간의 모의 면접
+
+Short description (28/50)
+일주일 동안 하루에 한 번씩 면접 답변을 녹음해요.
+
+Long description (52/120)
+매일 새 질문이 하나씩 열려요. 일요일까지 답변 일곱 개를 모두 녹음하면 완주 배지를 받아요.
+
+ENGLISH SOURCE
+--------------
+Event name (28/30)
+Seven Days of Interview Prep
+
+Short description (44/50)
+Record one practice answer a day for a week.
+
+Long description (95/120)
+A new question unlocks each day. Record all seven answers by Sunday to earn the Finisher badge.
+
+REVIEW NOTES
+------------
+1. 모의 면접 means mock interview. It keeps the practice setting clear without implying a real job interview.
+2. 하루에 한 번씩 makes the daily rhythm explicit. Seven recordings in one sitting would be a different challenge.
+3. 일요일까지 includes Sunday. All seven recordings earn the badge. Confirm that 완주 is the Korean label for Finisher in the app.
+
+Counts include spaces and punctuation. Check the final values in App Store Connect.
+Apple guidelines  https://developer.apple.com/app-store/in-app-events/
+
+CueSeoul used AI to help draft this example.

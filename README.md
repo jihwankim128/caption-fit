@@ -33,3 +33,9 @@ Sometimes the words fit but the line break splits a phrase. In our habit tracker
 The optional review covers five English headlines for one published app. We check the wording against your public App Store screenshots and explain each suggested edit. We use AI to help draft the copy. The inquiry form on CueSeoul needs only a reply email. No GitHub account, order or payment is required. The offline checker remains free and never sends your text.
 
 For public discussion, you can still [share interest in a review](https://github.com/jihwankim128/caption-fit/issues/new?template=review-interest.md) or [report a layout problem](https://github.com/jihwankim128/caption-fit/issues/new?template=layout.md). Use made-up text and keep contact details, client material, screenshots and font files out of GitHub issues.
+
+## Running an App Store event in Korean?
+
+“By Sunday” and “within seven days” give different deadlines to someone who starts on Friday. Our [bilingual sample](notes/korean-event.txt) keeps the Sunday cutoff and checks the name and both descriptions against [Apple’s character limits](https://developer.apple.com/app-store/in-app-events/).
+
+[Compare the English and Korean cards](https://cueseoul.minihippo9.chatgpt.site/caption-fit/korean-events?src=github). The sample is free. An optional AI-assisted edit costs $15 USD for one English event brief in Korean, including one revision. You can ask privately with just a reply email.
