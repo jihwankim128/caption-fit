@@ -1,0 +1,92 @@
+[
+  {
+    "id": "reminder",
+    "input": "Set a reminder for each of your habits at a time that works for you",
+    "at980": [
+      "Set a reminder for each",
+      "of your habits at a time",
+      "that works for you"
+    ],
+    "at1040": [
+      "Set a reminder for each of",
+      "your habits at a time that",
+      "works for you"
+    ],
+    "final980": [
+      "Set a reminder",
+      "for each habit"
+    ],
+    "review980": "shorten"
+  },
+  {
+    "id": "repeat",
+    "input": "Pick the days of the week you want to repeat a habit",
+    "at980": [
+      "Pick the days of the",
+      "week you want to repeat",
+      "a habit"
+    ],
+    "at1040": [
+      "Pick the days of the week",
+      "you want to repeat a habit"
+    ],
+    "final980": [
+      "Choose which days",
+      "to repeat a habit"
+    ],
+    "review980": "shorten"
+  },
+  {
+    "id": "weekly",
+    "input": "Compare your weekly habit completion totals side by side",
+    "at980": [
+      "Compare your weekly",
+      "habit completion totals",
+      "side by side"
+    ],
+    "at1040": [
+      "Compare your weekly",
+      "habit completion totals",
+      "side by side"
+    ],
+    "final980": [
+      "Compare weekly",
+      "habit completions"
+    ],
+    "review980": "shorten"
+  },
+  {
+    "id": "streak",
+    "input": "Skip a day without losing your streak",
+    "at980": [
+      "Skip a day without",
+      "losing your streak"
+    ],
+    "at1040": [
+      "Skip a day without losing",
+      "your streak"
+    ],
+    "final980": [
+      "Skip a day without",
+      "losing your streak"
+    ],
+    "review980": "keep"
+  },
+  {
+    "id": "export",
+    "input": "Export your habit history as a CSV",
+    "at980": [
+      "Export your habit",
+      "history as a CSV"
+    ],
+    "at1040": [
+      "Export your habit history",
+      "as a CSV"
+    ],
+    "final980": [
+      "Export your",
+      "habit history as a CSV"
+    ],
+    "review980": "rebreak"
+  }
+]

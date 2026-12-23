@@ -22,6 +22,8 @@ The checker uses browser text measurements, wraps at ordinary spaces and tabs an
 
 [Why one 40-character headline takes an extra line](notes/two-lines/README.md) compares a German recipe app headline in Chrome and Swift. The example includes a script you can run on a Mac.
 
+[Two lines, three different prices](notes/first-pass/README.md) follows five English drafts from their first layout to the final edit. Try the same words in a wider box and see what happens to the cost per usable headline.
+
 ## A second look at five headlines
 
 Sometimes the words fit but the line break splits a phrase. In our habit tracker example, moving one break keeps “habit history” together without changing a word.
