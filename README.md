@@ -38,4 +38,6 @@ For public discussion, you can still [share interest in a review](https://github
 
 “By Sunday” and “within seven days” give different deadlines to someone who starts on Friday. Our [bilingual sample](notes/korean-event.txt) keeps the Sunday cutoff and checks the name and both descriptions against [Apple’s character limits](https://developer.apple.com/app-store/in-app-events/).
 
+[Why a 52-character Korean description takes 126 bytes in Swift](notes/korean-event) shows how a byte check can reject a translation that fits the character budget. Run the example or check your own three lines locally.
+
 [Compare the English and Korean cards](https://cueseoul.minihippo9.chatgpt.site/caption-fit/korean-events?src=github). The sample is free. An optional AI-assisted edit costs $15 USD for one English event brief in Korean, including one revision. You can ask privately with just a reply email.
